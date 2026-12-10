@@ -1,0 +1,15 @@
+*.pdf
+main*.pdf
+
+# intermediary tex files
+*.bbl
+*.blg
+*.out
+*.log
+*.synctex.gz
+*.aux
+*-eps-converted-to.pdf
+*.toc
+
+# MATLAB
+*.asv
