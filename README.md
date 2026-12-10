@@ -29,7 +29,7 @@ The notebooks run on Google Colab or locally with Python 3 and PEPit (`pip insta
 - [**Aymeric Dieuleveut**](http://www.cmap.polytechnique.fr/~aymeric.dieuleveut/) (École Polytechnique, Institut Polytechnique de Paris)
 - [**Adrien Taylor**](https://adrientaylor.github.io/) (Inria Grenoble, Laboratoire Jean Kuntzmann)
 
-With the help of [**Baptiste Goujaud**](https://bgoujaud.github.io/), [**Daniel Berg Thomsen**](https://bergthomsen.com/) and **Weijia Wang**.
+With the help of [**Baptiste Goujaud**](https://bgoujaud.github.io/), [**Daniel Berg Thomsen**](https://bergthomsen.com/) and [**Weijia Wang**](https://perso.lip6.fr/Weijia.Wang/).
 
 <p align="center">
   <a href="https://www.polytechnique.edu/"><img src="logos/X.png" alt="École Polytechnique, Institut Polytechnique de Paris" height="70" align="middle"></a>
