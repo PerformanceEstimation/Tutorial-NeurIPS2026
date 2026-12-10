@@ -58,17 +58,3 @@ Copyright © 2026 Aymeric Dieuleveut and Adrien Taylor. **All rights reserved.**
 The content of this repository may be viewed and run for personal study. Any other use, including redistribution, reuse in courses or other tutorials, and derivative works, requires the prior written permission of the authors. See [LICENSE](LICENSE) for the full terms.
 
 PEPit is a separate project, distributed under its own [MIT license](https://github.com/PerformanceEstimation/PEPit/blob/master/LICENSE).
-
-## References
-
-[1] Y. Drori, M. Teboulle (2014).
-[Performance of first-order methods for smooth convex minimization: a novel approach](https://arxiv.org/pdf/1206.3209.pdf). Mathematical Programming 145(1–2), 451–482.
-
-[2] A. Taylor, J. Hendrickx, F. Glineur (2017).
-[Smooth strongly convex interpolation and exact worst-case performance of first-order methods](https://arxiv.org/pdf/1502.05666.pdf). Mathematical Programming, 161(1-2), 307-345.
-
-[3] A. Taylor, J. Hendrickx, F. Glineur (2017).
-[Exact worst-case performance of first-order methods for composite convex optimization](https://arxiv.org/pdf/1512.07516.pdf). SIAM Journal on Optimization, 27(3):1283–1313.
-
-[4] B. Goujaud, C. Moucer, F. Glineur, J. Hendrickx, A. Taylor, A. Dieuleveut (2024).
-[PEPit: computer-assisted worst-case analyses of first-order optimization methods in Python](https://arxiv.org/pdf/2201.04040.pdf). Mathematical Programming Computation 16, 337–367.
