@@ -1,0 +1,358 @@
+================================================================================
+ TUTORIAL-NEURIPS2026: PERFORMANCE ESTIMATION PROBLEMS
+ COPYRIGHT NOTICE AND TERMS OF USE
+ ALL RIGHTS RESERVED
+ Version 1.0, December 2026
+================================================================================
+
+Copyright (c) 2026 Aymeric Dieuleveut and Adrien Taylor.
+With contributions from Baptiste Goujaud, Daniel Berg Thomsen and Weijia Wang.
+
+ALL RIGHTS RESERVED.
+
+THIS IS NOT AN OPEN-SOURCE OR FREE-CONTENT LICENSE.
+
+The materials in this repository accompany the NeurIPS 2026 tutorial
+"Performance Estimation Problems: Computer-Aided and AI-Assisted Analysis and
+Design of First-Order Optimization Methods". They are made available for
+consultation and personal study only. Except for the narrow permission set out
+in Section 3, no right to copy, modify, distribute or reuse them is granted.
+
+By accessing, downloading or using the Materials, You accept these terms. If
+You do not accept them, do not download or use the Materials.
+
+
+1. DEFINITIONS
+--------------------------------------------------------------------------------
+
+1.1 "Materials" means the entire content of the repository
+    https://github.com/PerformanceEstimation/Tutorial-NeurIPS2026 and of any
+    copy of it, in any version (including its version-control history) and in
+    any format, including without limitation: notebooks, source code, scripts,
+    text, mathematical exposition, proofs, exercises and solutions, slides,
+    figures, plots, data, outputs stored in the notebooks, documentation, and
+    the selection, structure and arrangement of all of these. It also includes
+    any other material distributed by the Authors in connection with the
+    Tutorial that refers to this notice.
+
+1.2 "Tutorial" means the NeurIPS 2026 tutorial named above
+    (https://neurips.cc/virtual/2026/loc/paris/137749).
+
+1.3 "Authors" means Aymeric Dieuleveut and Adrien Taylor.
+
+1.4 "Contributors" means Baptiste Goujaud, Daniel Berg Thomsen and Weijia Wang,
+    and any other person whose contribution has been incorporated into the
+    Materials by the Authors.
+
+1.5 "Rights Holders" means the Authors and, for their respective contributions,
+    the Contributors, together with, where applicable law or their terms of
+    employment so provide, their respective employing institutions.
+
+1.6 "You" means any natural or legal person accessing or using the Materials.
+
+1.7 "Derivative Work" means any work based on or derived from all or part of
+    the Materials, including any translation, adaptation, abridgement,
+    transformation, port to another language or format, or compilation
+    incorporating all or a substantial part of the Materials.
+
+1.8 "Third-Party Components" has the meaning given in Section 6.
+
+
+2. OWNERSHIP AND RESERVATION OF RIGHTS
+--------------------------------------------------------------------------------
+
+2.1 The Materials are protected by copyright and by other intellectual
+    property laws and international treaties. All right, title and interest in
+    and to the Materials are and remain the exclusive property of the Rights
+    Holders.
+
+2.2 All rights not expressly granted in Section 3 are reserved. No licence or
+    right is granted by implication, estoppel, exhaustion or otherwise.
+
+2.3 The fact that the Materials are publicly accessible, free of charge, on a
+    code-hosting platform or elsewhere does not place them in the public
+    domain and does not constitute a waiver of any right.
+
+2.4 The moral rights of the Authors and Contributors, including the right to
+    be identified as authors and the right to object to any distortion or
+    modification of their work, are asserted and remain unaffected.
+
+
+3. LIMITED PERMISSION FOR PERSONAL STUDY
+--------------------------------------------------------------------------------
+
+3.1 Subject to Your continued compliance with these terms, You may, free of
+    charge and solely for Your own personal, non-commercial study, including
+    following the Tutorial:
+
+    (a) view the Materials;
+
+    (b) download or clone a reasonable number of copies of the Materials for
+        Your own private use;
+
+    (c) execute the notebooks and code, locally or on a hosted notebook
+        service (for instance through the "Open in Colab" links provided in
+        the Materials); and
+
+    (d) modify Your private copy to the extent needed for Your own learning
+        (for instance completing exercises or changing parameters), provided
+        that the modified copy is kept private and is not distributed or made
+        available to anyone else.
+
+3.2 This permission is personal, non-exclusive, non-transferable,
+    non-sublicensable and revocable. It does not include any right listed in
+    Section 4.
+
+3.3 Results that You obtain by running the Materials (for instance numerical
+    values) may be used freely. The Materials themselves, including the code
+    and text that produced those results, remain subject to these terms.
+
+
+4. RESTRICTIONS
+--------------------------------------------------------------------------------
+
+Except as expressly permitted in Section 3, by mandatory law (Section 9), or
+by the prior written permission of the Authors (Section 11), You may not, in
+whole or in part, by any means and in any form:
+
+    (a) reproduce or copy the Materials;
+
+    (b) distribute, publish, share, transmit, mirror, re-host, upload,
+        broadcast or otherwise make the Materials available to any third
+        party or to the public, whether free of charge or not, including on
+        websites, code-hosting or notebook-sharing platforms, course
+        platforms, file-sharing services or social media;
+
+    (c) create, publish or distribute any Derivative Work;
+
+    (d) use the Materials for teaching or training of any kind, including
+        courses, lectures, tutorials, workshops, summer schools, seminars,
+        lecture notes, textbooks, exercise sheets or online learning content,
+        whether paid or free;
+
+    (e) use the Materials for any commercial purpose, or in exchange for any
+        direct or indirect consideration;
+
+    (f) incorporate the Materials into any other software, package, library,
+        dataset, publication, product or service;
+
+    (g) sell, rent, lease, lend, sublicense or assign the Materials or any
+        right in them;
+
+    (h) remove, obscure or alter any copyright notice, authorship
+        information, licence notice or reference to this file;
+
+    (i) present the Materials, or any part of them, as Your own work, or
+        misrepresent their origin; or
+
+    (j) use the names of the Authors, the Contributors, their institutions or
+        their funders to endorse or promote any work, product or service.
+
+
+5. TEXT AND DATA MINING; MACHINE LEARNING
+--------------------------------------------------------------------------------
+
+5.1 The Rights Holders expressly reserve all rights in the Materials in
+    respect of text and data mining, within the meaning of Article 4(3) of
+    Directive (EU) 2019/790 and of the national provisions implementing it.
+
+5.2 Without the prior written permission of the Authors, the Materials may
+    not be reproduced, extracted, scraped or otherwise used to train,
+    fine-tune, evaluate or otherwise develop any machine-learning or
+    artificial-intelligence system, or to build any dataset intended for such
+    purposes.
+
+5.3 This Section does not affect text and data mining carried out for the
+    purposes of scientific research to the extent that mandatory law permits
+    it irrespective of any reservation. It does not prevent You from
+    submitting excerpts of Your private copy to an AI assistant in the course
+    of the personal study permitted by Section 3.
+
+
+6. THIRD-PARTY COMPONENTS
+--------------------------------------------------------------------------------
+
+6.1 The Materials rely on, refer to or interoperate with software and works
+    that are not owned by the Rights Holders ("Third-Party Components"),
+    including without limitation PEPit (distributed under the MIT License),
+    NumPy, SciPy, Matplotlib, SymPy, PySR, CVXPY and the solvers they call,
+    and the Jupyter and Google Colab environments.
+
+6.2 Third-Party Components are not part of the Materials. They remain subject
+    to their own licences, and nothing in this notice restricts any right
+    that those licences grant You.
+
+6.3 Scientific publications and other works cited or linked in the Materials
+    remain the property of their respective authors and publishers.
+
+
+7. NAMES, LOGOS AND TRADEMARKS
+--------------------------------------------------------------------------------
+
+The names, logos and trademarks of institutions, funders and events appearing
+in the Materials (including École Polytechnique, Institut Polytechnique de
+Paris, Inria, Laboratoire Jean Kuntzmann, the European Union, the European
+Research Council, Agence Nationale de la Recherche, Hi! Paris and NeurIPS)
+belong to their respective owners. They are displayed for identification and
+acknowledgment only. No right to use them is granted, and their presence does
+not imply endorsement of the Materials by their owners.
+
+
+8. HOSTING PLATFORMS
+--------------------------------------------------------------------------------
+
+Where the Materials are hosted on a third-party platform such as GitHub,
+nothing in this notice limits the rights that the platform's terms of service
+grant to the platform and to its users, such as viewing the Materials and
+forking the repository within the platform. Those rights are limited to use
+through the platform's own functionality. They do not extend to any other
+reproduction, modification or distribution of the Materials.
+
+
+9. STATUTORY EXCEPTIONS; IDEAS AND RESULTS
+--------------------------------------------------------------------------------
+
+9.1 Nothing in this notice restricts any use that mandatory law permits
+    without the authorisation of the Rights Holders, such as short quotations
+    for the purposes of criticism, review or scientific discussion, where
+    the applicable legal conditions are met and the source is credited in
+    accordance with Section 10.
+
+9.2 Copyright does not protect ideas, mathematical results, theorems,
+    methods or algorithms as such. You remain free to study, discuss, use and
+    build upon the scientific ideas presented in the Materials, and are
+    kindly asked to cite the Tutorial and the relevant publications when You
+    do so. This freedom does not extend to copying the expression of those
+    ideas in the Materials (text, code, notebooks, figures, structure).
+
+
+10. ATTRIBUTION
+--------------------------------------------------------------------------------
+
+Any permitted reference to, or quotation from, the Materials must credit them
+in substantially the following form:
+
+    A. Dieuleveut and A. Taylor, with the help of B. Goujaud,
+    D. Berg Thomsen and W. Wang. "Performance Estimation Problems:
+    Computer-Aided and AI-Assisted Analysis and Design of First-Order
+    Optimization Methods". Tutorial at NeurIPS 2026, Paris.
+    https://github.com/PerformanceEstimation/Tutorial-NeurIPS2026
+
+
+11. REQUESTS FOR PERMISSION
+--------------------------------------------------------------------------------
+
+11.1 Any use not expressly permitted above requires the prior written
+     permission of the Authors. Requests, in particular for reuse of the
+     Materials in teaching, should be addressed to both Authors, whose
+     contact details are available from the web pages listed in the README.
+
+11.2 A permission is valid only if it is given in writing (e-mail suffices)
+     by both Authors, and only for the use, scope and duration it specifies.
+     Silence or absence of a reply is not a permission.
+
+11.3 The Authors may, at their sole discretion, release all or part of the
+     Materials under different terms at any time. Any such release is
+     effective only if it is stated explicitly and in writing by the Authors,
+     and it does not affect the application of these terms to anything not
+     covered by that release.
+
+
+12. CONTRIBUTIONS AND FEEDBACK
+--------------------------------------------------------------------------------
+
+12.1 If You submit a correction, suggestion, issue, pull request or any other
+     contribution relating to the Materials, You grant the Rights Holders a
+     perpetual, worldwide, non-exclusive, royalty-free, irrevocable licence,
+     with the right to sublicense, to use, reproduce, modify, adapt, publish
+     and distribute that contribution as part of the Materials or otherwise,
+     under any terms.
+
+12.2 You confirm that You have the right to grant that licence and that Your
+     contribution does not infringe the rights of any third party.
+
+12.3 The Authors are under no obligation to use, acknowledge or respond to
+     any contribution.
+
+
+13. TERM AND TERMINATION
+--------------------------------------------------------------------------------
+
+13.1 These terms apply for as long as the Materials are protected by
+     intellectual property rights.
+
+13.2 The permission in Section 3 ends automatically, without notice, if You
+     breach any of these terms. The Authors may also withdraw or amend it at
+     any time for the future, for instance by updating this file.
+
+13.3 When the permission ends, You must stop using the Materials and delete
+     all copies in Your possession or under Your control.
+
+13.4 The Authors may modify or remove the Materials, or any part of them, at
+     any time and without notice.
+
+13.5 Sections 2 and 4 to 16 survive the end of the permission.
+
+
+14. NO WARRANTY
+--------------------------------------------------------------------------------
+
+THE MATERIALS ARE PROVIDED "AS IS" AND "AS AVAILABLE", FOR EDUCATIONAL
+PURPOSES, WITHOUT WARRANTY OF ANY KIND, EXPRESS, IMPLIED OR STATUTORY,
+INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, ACCURACY, COMPLETENESS, MATHEMATICAL OR NUMERICAL
+CORRECTNESS, TITLE AND NON-INFRINGEMENT. THE RIGHTS HOLDERS DO NOT WARRANT
+THAT THE MATERIALS ARE FREE OF ERRORS, THAT THE CODE WILL RUN IN ANY GIVEN
+ENVIRONMENT, OR THAT THE MATERIALS WILL REMAIN AVAILABLE. YOU USE THE
+MATERIALS AT YOUR OWN RISK.
+
+
+15. LIMITATION OF LIABILITY
+--------------------------------------------------------------------------------
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE
+RIGHTS HOLDERS, THEIR INSTITUTIONS OR THEIR FUNDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY OR CONSEQUENTIAL (INCLUDING LOSS OF DATA, LOSS OF PROFITS OR
+BUSINESS INTERRUPTION), WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE MATERIALS OR THE USE OF OR
+INABILITY TO USE THE MATERIALS, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGE. NOTHING IN THIS NOTICE EXCLUDES OR LIMITS ANY LIABILITY THAT CANNOT
+BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.
+
+The Materials were prepared with the support of public funders. Views and
+opinions expressed are those of the Authors only and do not necessarily
+reflect those of their institutions or funders, none of which can be held
+responsible for them.
+
+
+16. GENERAL PROVISIONS
+--------------------------------------------------------------------------------
+
+16.1 Severability. If any provision of this notice is held invalid or
+     unenforceable, it shall be enforced to the maximum extent permitted and
+     the remaining provisions shall remain in full force.
+
+16.2 No waiver. A failure or delay by the Rights Holders in enforcing any
+     right under this notice is not a waiver of that right.
+
+16.3 Entire terms. This notice sets out the entire terms on which the
+     Materials are made available, subject to any separate written permission
+     given under Section 11.
+
+16.4 Versions. The Authors may publish revised versions of this notice. The
+     version contained in the copy of the Materials that You access applies
+     to that copy.
+
+16.5 Governing law and jurisdiction. This notice is governed by French law.
+     Subject to any mandatory provision that protects You, any dispute
+     relating to the Materials or to this notice shall be submitted to the
+     competent courts of France.
+
+16.6 Language. This notice is written in English. If it is translated, the
+     English version prevails.
+
+
+================================================================================
+ Copyright (c) 2026 Aymeric Dieuleveut and Adrien Taylor. All rights reserved.
+================================================================================
